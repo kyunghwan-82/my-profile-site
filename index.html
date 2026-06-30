@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. CHOI — Fullstack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastel: {
+              lavender: '#e0e7ff',
+              mint:     '#d1fae5',
+              purple:   '#ede9fe',
+              indigo:   '#e0e7ff',
+              rose:     '#fce7f3',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    html { scroll-behavior: smooth; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 40%, #d1fae5 100%);
+    }
+
+    .section-fade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .section-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-badge {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .skill-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(99,102,241,0.2);
+    }
+
+    .project-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #6366f1;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-700 font-sans antialiased">
+
+  <!-- ── NAVIGATION ── -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="font-bold text-2xl tracking-tight gradient-text">Mr. CHOI</a>
+      <ul class="hidden md:flex items-center gap-8 text-base text-slate-600">
+        <li><a href="#about"    class="nav-link pb-1">About</a></li>
+        <li><a href="#skills"   class="nav-link pb-1">Skills</a></li>
+        <li><a href="#projects" class="nav-link pb-1">Projects</a></li>
+        <li><a href="#contact"  class="nav-link pb-1">Contact</a></li>
+      </ul>
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-btn" class="md:hidden text-slate-500 hover:text-indigo-500 transition">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-6 py-4">
+      <ul class="flex flex-col gap-4 text-base text-slate-600">
+        <li><a href="#about"    class="mobile-nav-link block hover:text-indigo-500">About</a></li>
+        <li><a href="#skills"   class="mobile-nav-link block hover:text-indigo-500">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link block hover:text-indigo-500">Projects</a></li>
+        <li><a href="#contact"  class="mobile-nav-link block hover:text-indigo-500">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero" class="hero-bg min-h-screen flex items-center pt-20">
+    <div class="max-w-5xl mx-auto px-6 py-24 flex flex-col md:flex-row items-center gap-16">
+      <!-- Avatar -->
+      <div class="flex-shrink-0">
+        <div class="w-44 h-44 rounded-full bg-gradient-to-br from-indigo-100 to-emerald-100 border-4 border-white shadow-xl flex items-center justify-center">
+          <span class="text-6xl font-bold gradient-text">C</span>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="text-center md:text-left">
+        <p class="text-sm font-semibold text-indigo-400 tracking-widest uppercase mb-3">Fullstack Developer</p>
+        <h1 class="text-5xl md:text-6xl font-extrabold text-slate-800 mb-4">
+          Mr. <span class="gradient-text">CHOI</span>
+        </h1>
+        <p class="text-lg text-slate-500 mb-8 leading-relaxed max-w-xl">
+          금융 SI 현장에서 쌓은 <span class="font-semibold text-indigo-500">16년</span>의 깊이와<br class="hidden md:block" />
+          자동화·AI로 여는 <span class="font-semibold text-emerald-500">새로운 가능성</span>.
+        </p>
+        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+          <a href="#projects"
+             class="px-7 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 text-white font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200">
+            포트폴리오 보기
+          </a>
+          <a href="#contact"
+             class="px-7 py-3 rounded-full border-2 border-indigo-200 text-indigo-500 font-semibold hover:bg-indigo-50 transition">
+            연락하기
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-400 text-xs animate-bounce">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about" class="py-24 bg-gradient-to-br from-indigo-50/50 via-white to-emerald-50/50 section-fade">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold text-indigo-400 tracking-widest uppercase mb-2">About Me</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800">어떤 개발자인가요?</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="text-slate-600 leading-8 space-y-4">
+          <p>
+            안녕하세요, <strong class="text-slate-800">풀스택 개발자 Mr. CHOI</strong>입니다.<br/>
+            금융 SI 현장에서 <strong class="text-indigo-500">16년</strong>간 핵심 시스템 구축·운영에 참여하며
+            대규모 엔터프라이즈 환경에서의 실전 경험을 쌓았습니다.
+          </p>
+          <p>
+            최근 <strong class="text-emerald-500">3년</strong>은 업무 자동화와 AI 도입에 집중하며,
+            RPA·LLM·RAG 등 최신 기술을 활용한 플랫폼을 설계하고 있습니다.
+          </p>
+          <p>
+            기술보다 <em>비즈니스 임팩트</em>를 먼저 생각하며,
+            현장의 문제를 코드로 해결하는 것을 즐깁니다.
+          </p>
+        </div>
+        <!-- Stat cards -->
+        <div class="grid grid-cols-2 gap-5">
+          <div class="bg-pastel-lavender rounded-2xl p-6 text-center shadow-sm">
+            <div class="text-4xl font-extrabold text-indigo-500 mb-1">16<span class="text-2xl">년</span></div>
+            <div class="text-sm text-slate-500">금융 SI 경력</div>
+          </div>
+          <div class="bg-pastel-mint rounded-2xl p-6 text-center shadow-sm">
+            <div class="text-4xl font-extrabold text-emerald-500 mb-1">3<span class="text-2xl">년</span></div>
+            <div class="text-sm text-slate-500">AI · 자동화</div>
+          </div>
+          <div class="bg-pastel-purple rounded-2xl p-6 text-center shadow-sm">
+            <div class="text-4xl font-extrabold text-purple-500 mb-1">5<span class="text-xl">+</span></div>
+            <div class="text-sm text-slate-500">기술 스택</div>
+          </div>
+          <div class="bg-pastel-rose rounded-2xl p-6 text-center shadow-sm">
+            <div class="text-4xl font-extrabold text-pink-400 mb-1">3<span class="text-xl">+</span></div>
+            <div class="text-sm text-slate-500">주요 프로젝트</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills" class="py-24 bg-gradient-to-br from-slate-50 to-indigo-50 section-fade">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold text-indigo-400 tracking-widest uppercase mb-2">Tech Stack</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800">기술 스택</h2>
+      </div>
+      <div class="flex flex-wrap justify-center gap-5">
+
+        <!-- JAVA -->
+        <div class="skill-badge bg-white rounded-2xl px-8 py-6 flex flex-col items-center gap-3 shadow border border-indigo-100 min-w-[120px]">
+          <div class="w-14 h-14 rounded-xl bg-indigo-50 flex items-center justify-center">
+            <i class="fa-brands fa-java text-3xl text-indigo-500"></i>
+          </div>
+          <span class="font-semibold text-slate-700 text-sm">JAVA</span>
+          <span class="text-xs text-indigo-400 bg-indigo-50 px-3 py-1 rounded-full">Backend</span>
+        </div>
+
+        <!-- C -->
+        <div class="skill-badge bg-white rounded-2xl px-8 py-6 flex flex-col items-center gap-3 shadow border border-purple-100 min-w-[120px]">
+          <div class="w-14 h-14 rounded-xl bg-purple-50 flex items-center justify-center">
+            <i class="fa-solid fa-c text-3xl text-purple-500"></i>
+          </div>
+          <span class="font-semibold text-slate-700 text-sm">C</span>
+          <span class="text-xs text-purple-400 bg-purple-50 px-3 py-1 rounded-full">System</span>
+        </div>
+
+        <!-- Python -->
+        <div class="skill-badge bg-white rounded-2xl px-8 py-6 flex flex-col items-center gap-3 shadow border border-emerald-100 min-w-[120px]">
+          <div class="w-14 h-14 rounded-xl bg-emerald-50 flex items-center justify-center">
+            <i class="fa-brands fa-python text-3xl text-emerald-500"></i>
+          </div>
+          <span class="font-semibold text-slate-700 text-sm">Python</span>
+          <span class="text-xs text-emerald-400 bg-emerald-50 px-3 py-1 rounded-full">AI · Automation</span>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="skill-badge bg-white rounded-2xl px-8 py-6 flex flex-col items-center gap-3 shadow border border-yellow-100 min-w-[120px]">
+          <div class="w-14 h-14 rounded-xl bg-yellow-50 flex items-center justify-center">
+            <i class="fa-brands fa-js text-3xl text-yellow-400"></i>
+          </div>
+          <span class="font-semibold text-slate-700 text-sm">JavaScript</span>
+          <span class="text-xs text-yellow-500 bg-yellow-50 px-3 py-1 rounded-full">Frontend</span>
+        </div>
+
+        <!-- React -->
+        <div class="skill-badge bg-white rounded-2xl px-8 py-6 flex flex-col items-center gap-3 shadow border border-cyan-100 min-w-[120px]">
+          <div class="w-14 h-14 rounded-xl bg-cyan-50 flex items-center justify-center">
+            <i class="fa-brands fa-react text-3xl text-cyan-400"></i>
+          </div>
+          <span class="font-semibold text-slate-700 text-sm">React</span>
+          <span class="text-xs text-cyan-400 bg-cyan-50 px-3 py-1 rounded-full">Frontend</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects" class="py-24 bg-white section-fade">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold text-indigo-400 tracking-widest uppercase mb-2">Portfolio</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800">주요 프로젝트</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+
+        <!-- Card 1 — 금융권 차세대 -->
+        <div class="project-card bg-gradient-to-br from-indigo-50 to-white rounded-3xl p-7 border border-indigo-100 shadow-sm flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-building-columns text-xl text-indigo-500"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-3">금융권 차세대 시스템</h3>
+          <p class="text-slate-500 text-sm leading-6 mb-5 flex-grow">
+            대형 금융기관의 레거시 시스템 현대화 프로젝트. 코어뱅킹 재구축 및
+            멀티채널 통합 아키텍처 설계에 핵심 역할을 담당했습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs px-3 py-1 rounded-full bg-indigo-100 text-indigo-600 font-medium">JAVA</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-indigo-100 text-indigo-600 font-medium">Oracle</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-indigo-100 text-indigo-600 font-medium">Spring</span>
+          </div>
+        </div>
+
+        <!-- Card 2 — RAG -->
+        <div class="project-card bg-gradient-to-br from-purple-50 to-white rounded-3xl p-7 border border-purple-100 shadow-sm flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-brain text-xl text-purple-500"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-3">RAG 기반 검색 시스템</h3>
+          <p class="text-slate-500 text-sm leading-6 mb-5 flex-grow">
+            LLM과 벡터 DB를 연동한 사내 문서 지식 검색 플랫폼 구축.
+            문서 임베딩 파이프라인 설계 및 정확도 향상을 위한 청킹 전략을 적용했습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-600 font-medium">Python</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-600 font-medium">LangChain</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-600 font-medium">VectorDB</span>
+          </div>
+        </div>
+
+        <!-- Card 3 — AI 플랫폼 -->
+        <div class="project-card bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-7 border border-emerald-100 shadow-sm flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-robot text-xl text-emerald-500"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-3">AI 활용 자동화 플랫폼</h3>
+          <p class="text-slate-500 text-sm leading-6 mb-5 flex-grow">
+            RPA와 AI를 통합한 업무 자동화 솔루션 개발. 반복 업무를 자동화하고
+            AI 의사결정 지원으로 생산성을 대폭 향상시켰습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-600 font-medium">Python</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-600 font-medium">React</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-600 font-medium">RPA</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact" class="py-24 bg-gradient-to-br from-indigo-50 via-white to-emerald-50 section-fade">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold text-indigo-400 tracking-widest uppercase mb-2">Contact</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800">연락하기</h2>
+        <p class="text-slate-500 mt-3">프로젝트 협업이나 문의사항이 있으시면 언제든지 연락 주세요.</p>
+      </div>
+
+      <div class="max-w-lg mx-auto bg-white rounded-3xl shadow-md border border-slate-100 p-12 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-100 to-emerald-100 flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-envelope text-2xl text-indigo-500"></i>
+        </div>
+        <p class="text-xs text-slate-400 uppercase tracking-widest mb-2">Email</p>
+        <a href="mailto:kyunghwna.choi@metanetglobal.com"
+           class="text-lg font-semibold text-indigo-600 hover:text-indigo-400 transition break-all">
+          kyunghwna.choi@metanetglobal.com
+        </a>
+
+        <button id="copy-btn"
+          onclick="copyEmail()"
+          class="copy-btn mt-6 w-full py-5 rounded-xl bg-gradient-to-r from-indigo-500 to-emerald-500 text-white font-semibold hover:opacity-90 transition flex items-center justify-center gap-2">
+          <i class="fa-regular fa-copy"></i>
+          <span id="copy-text">이메일 주소 복사</span>
+        </button>
+
+        <div class="mt-8 pt-8 border-t border-slate-100 flex justify-center gap-6 text-slate-400">
+          <div class="flex items-center gap-2 text-sm">
+            <i class="fa-solid fa-location-dot text-indigo-300"></i>
+            <span>Seoul, Korea</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm">
+            <i class="fa-solid fa-briefcase text-emerald-300"></i>
+            <span>Metanet Global</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="py-8 bg-slate-800 text-center text-slate-400 text-sm">
+    <p>© 2026 Mr. CHOI · Fullstack Developer · Built with <span class="text-indigo-400">Tailwind CSS</span></p>
+  </footer>
+
+  <!-- ── JAVASCRIPT ── -->
+  <script>
+    // ─── Mobile menu toggle
+    const mobileBtn  = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ─── Active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function setActiveNav() {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', setActiveNav);
+    setActiveNav();
+
+    // ─── Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('shadow-md');
+      } else {
+        navbar.classList.remove('shadow-md');
+      }
+    });
+
+    // ─── Scroll fade-in via IntersectionObserver
+    const fadeEls = document.querySelectorAll('.section-fade');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ─── Copy email
+    function copyEmail() {
+      const email = 'kyunghwna.choi@metanetglobal.com';
+      navigator.clipboard.writeText(email).then(() => {
+        const textEl = document.getElementById('copy-text');
+        const btn    = document.getElementById('copy-btn');
+        textEl.textContent = '복사 완료!';
+        btn.classList.replace('from-indigo-500', 'from-emerald-500');
+        btn.classList.replace('to-emerald-500',  'to-teal-500');
+        setTimeout(() => {
+          textEl.textContent = '이메일 주소 복사';
+          btn.classList.replace('from-emerald-500', 'from-indigo-500');
+          btn.classList.replace('to-teal-500',      'to-emerald-500');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
